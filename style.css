@@ -1,0 +1,169 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+
+  /* 🌌 Moving Night Background */
+  background: linear-gradient(
+    120deg,
+    #0f2027,
+    #203a43,
+    #2c5364,
+    #0f2027
+  );
+  background-size: 400% 400%;
+  animation: bgMove 20s ease-in-out infinite;
+}
+
+/* Soft Glow Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at top left, rgba(255,255,255,0.12), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(76,175,80,0.25), transparent 45%);
+  pointer-events: none;
+}
+
+/* Player Card */
+.player {
+  width: 370px;
+  padding: 30px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(25px);
+  box-shadow: 0 40px 80px rgba(0,0,0,0.7);
+  color: white;
+  text-align: center;
+  position: relative;
+}
+
+input { display: none; }
+
+/* Album */
+.album {
+  width: 240px;
+  height: 240px;
+  margin: auto;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+  transition: transform .6s;
+}
+
+.album img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+input:checked ~ .album {
+  transform: scale(1.05);
+}
+
+/* Info */
+.info h2 {
+  margin: 25px 0 5px;
+  font-size: 26px;
+}
+
+.info p {
+  color: #c8facc;
+  font-size: 14px;
+}
+
+/* Equalizer */
+.equalizer {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 20px 0;
+}
+
+.equalizer span {
+  width: 6px;
+  height: 10px;
+  background: linear-gradient(to top, #81c784, #2e7d32);
+  animation: wave 1s infinite ease-in-out;
+  animation-play-state: paused;
+}
+
+.equalizer span:nth-child(2){animation-delay:.1s}
+.equalizer span:nth-child(3){animation-delay:.2s}
+.equalizer span:nth-child(4){animation-delay:.3s}
+.equalizer span:nth-child(5){animation-delay:.4s}
+
+input:checked ~ .equalizer span {
+  animation-play-state: running;
+}
+
+/* Progress Bar */
+.progress {
+  height: 6px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.fill {
+  width: 30%;
+  height: 100%;
+  background: linear-gradient(90deg, #81c784, #2e7d32);
+  transition: width 1.5s ease;
+}
+
+.player:hover .fill {
+  width: 85%;
+}
+
+/* Play Button */
+.play-btn {
+  width: 80px;
+  height: 80px;
+  margin: 20px auto 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #81c784, #2e7d32);
+  box-shadow:
+    0 0 30px rgba(129,199,132,0.8),
+    0 0 40px rgba(46,125,50,0.6);
+  cursor: pointer;
+  position: relative;
+  transition: transform .4s;
+}
+
+.play-btn:hover {
+  transform: scale(1.15);
+}
+
+.play-btn::before {
+  content: "▶";
+  font-size: 32px;
+  position: absolute;
+  top: 50%;
+  left: 55%;
+  transform: translate(-50%, -50%);
+}
+
+input:checked ~ .play-btn::before {
+  content: "⏸";
+  left: 50%;
+}
+
+/* Animations */
+@keyframes wave {
+  0%,100% { height: 10px; }
+  50% { height: 35px; }
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
